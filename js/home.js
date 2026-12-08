@@ -1,5 +1,5 @@
 import { profile, experience, featured, earlier, skills } from './data.js';
-import { renderHeader, renderFooter, visuals, caseUrl, esc, logos } from './site.js';
+import { renderHeader, renderFooter, visuals, caseUrl, esc, logos, titleContent } from './site.js';
 
 renderHeader();
 renderFooter();
@@ -31,7 +31,7 @@ document.getElementById("work-list").innerHTML = featured.map((p, i) => `
   <a class="work-item" href="${caseUrl(p)}">
     ${visuals(p, { eager: i === 0 })}
     <div class="work-head">
-      <h3 class="titled">${logos(p)}<span>${esc(p.title)}</span></h3>
+      <h3 class="titled">${logos(p)}${titleContent(p)}</h3>
       <span class="status">${esc(p.status)}</span>
     </div>
     <p class="caption">${esc(p.caption)}</p>

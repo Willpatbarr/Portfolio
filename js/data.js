@@ -32,13 +32,14 @@ export const featured = [
     banner: {
       bg: "#ffffff",
       marks: [
-        { src: "images/logos/laminarmap-mark.png", alt: "LaminarMap" },
-        { src: "images/logos/laminarflow-mark.png", alt: "LaminarFlow" },
-        { src: "images/logos/laminarview-mark.png", alt: "LaminarView" },
+        { src: "images/logos/laminarmap-mark.png", alt: "LaminarMap", wordmark: "images/wordmarks/LMRMap-wordmark.svg", wordmarkDark: "images/wordmarks/LMRMap-wordmark-onDark.svg" },
+        { src: "images/logos/laminarflow-mark.png", alt: "LaminarFlow", wordmark: "images/wordmarks/LMRFlow-wordmark.svg", wordmarkDark: "images/wordmarks/LMRFlow-wordmark-onDark.svg" },
+        { src: "images/logos/laminarview-mark.png", alt: "LaminarView", wordmark: "images/wordmarks/LMRView-wordmark.svg", wordmarkDark: "images/wordmarks/LMRView-wordmark-onDark.svg" },
       ],
       alt: "LaminarMap, LaminarFlow and LaminarView logos",
     },
-    title: "Laminar Suite",
+    title: "Laminar Tools",
+    wordmark: { src: "images/wordmarks/Laminar-Tools-wordmark.svg", srcDark: "images/wordmarks/Laminar-Tools-wordmark-onDark.svg" },
     caption: "My own issue tracker, with a Go backend, a web app and a native Apple app, plus two Mac tools for reading code.",
     image: "images/projects/laminar-suite.jpg",
     imageAlt: "Three app screens side by side: LaminarMap's folder layers for a Swift module, LaminarFlow's ticket board and LaminarView's diff",

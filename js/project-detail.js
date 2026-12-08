@@ -1,5 +1,5 @@
 import { featured } from './data.js';
-import { renderHeader, renderFooter, visuals, caseUrl, esc, logos } from './site.js';
+import { renderHeader, renderFooter, visuals, caseUrl, esc, logos, titleContent } from './site.js';
 
 renderHeader("work");
 renderFooter();
@@ -25,7 +25,7 @@ if (!p) {
     <div class="wrap">
       <header class="cs-head">
         <a class="back" href="index.html#work">← All work</a>
-        <h1 class="titled">${logos(p)}<span>${esc(p.title)}</span></h1>
+        <h1 class="titled">${logos(p)}${titleContent(p)}</h1>
         <p class="caption">${esc(p.caption)}</p>
       </header>
       ${visuals(p, { eager: true })}

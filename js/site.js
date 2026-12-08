@@ -58,9 +58,20 @@ export function visual(p, { eager = false } = {}) {
 }
 
 // Everything shown above a project's text: a brand banner above the screenshot when it has both.
-export const visuals = (p, opts) =>
-  (p.image && p.banner ? `<div class="work-banner">${banner(p)}</div>` : "") +
-  `<div class="work-visual">${visual(p, opts)}</div>`;
+export const visuals = (p, opts) => {
+  // One column per app: its logo above its third of the screenshot.
+  if (p.image && p.banner?.marks) {
+    const n = p.banner.marks.length;
+    return `<div class="app-columns" role="img" aria-label="${esc(p.imageAlt || p.title)}">${p.banner.marks.map((m, i) => `
+      <div class="app-col">
+        <div class="app-col-mark"><img src="${m.src}" alt=""></div>
+        ${m.wordmark ? `<div class="app-col-wordmark">${themed(m.wordmark, m.wordmarkDark, m.alt)}</div>` : ""}
+        <div class="app-col-shot" style="background-image:url('${p.image}');background-position:${n > 1 ? (i / (n - 1)) * 100 : 50}% 0"></div>
+      </div>`).join("")}</div>`;
+  }
+  return (p.image && p.banner ? `<div class="work-banner">${banner(p)}</div>` : "") +
+    `<div class="work-visual">${visual(p, opts)}</div>`;
+};
 
 // Logos shown beside a project's title.
 export const logos = p =>
@@ -71,3 +82,13 @@ export const logos = p =>
     : "";
 
 export const caseUrl = p => `project-detail.html?id=${encodeURIComponent(p.id)}`;
+
+// An image with an optional dark-mode version.
+export const themed = (src, srcDark, alt = "") =>
+  srcDark
+    ? `<picture><source media="(prefers-color-scheme: dark)" srcset="${srcDark}"><img src="${src}" alt="${esc(alt)}"></picture>`
+    : `<img src="${src}" alt="${esc(alt)}">`;
+
+// A project's title: its wordmark when it has one, otherwise the text.
+export const titleContent = p =>
+  p.wordmark ? `<span class="title-wordmark">${themed(p.wordmark.src, p.wordmark.srcDark, p.title)}</span>` : `<span>${esc(p.title)}</span>`;

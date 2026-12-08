@@ -198,3 +198,17 @@ h1.titled .logos img { width: 1.2em; height: 1.2em; }
 .brand-banner.marks { gap: clamp(8px, 4vw, 48px); padding: 6px; }
 .brand-banner .banner-mark { height: 112%; width: auto; max-width: 31%; min-width: 0; object-fit: contain; }
 .brand-banner { overflow: hidden; min-width: 0; }
+
+/* Split image: one column per app, logo above its slice of the screenshot */
+.app-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 2vw, 20px); margin-bottom: 24px; }
+.app-col { display: flex; flex-direction: column; }
+.app-col-mark { display: flex; justify-content: center; align-items: center; padding: clamp(10px, 2vw, 20px) 0 clamp(4px, 1vw, 10px); }
+.app-col-mark img { width: 62%; max-width: 180px; height: auto; }
+.app-col-shot { border-radius: 12px; border: 1px solid var(--line); aspect-ratio: 640 / 1080; background-size: 300% 100%; background-repeat: no-repeat; background-color: #0d1013; }
+.app-col-name { display: none; }
+.app-col-wordmark { display: flex; justify-content: center; padding: 0 0 clamp(14px, 2vw, 22px); }
+.app-col-wordmark picture { display: block; }
+.app-col-wordmark img { display: block; height: clamp(16px, 3.2vw, 30px); width: auto; max-width: 100%; }
+.title-wordmark img { height: 1.05em; width: auto; display: block; }
+h1 .title-wordmark img { height: .95em; }
+.work-item .app-columns { margin-bottom: 36px; }
