@@ -1,18 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Resume - William Barr</title>
-    <link rel="stylesheet" href="styles/resume-styles.css"/>
-    <script type="module" src="js/resume.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Résumé · William Barr</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23336699'/><text x='32' y='42' font-family='monospace' font-size='26' font-weight='700' fill='white' text-anchor='middle'>WB</text></svg>">
+  <link rel="stylesheet" href="styles/site.css">
+  <script type="module">
+    import { renderHeader, renderFooter } from './js/site.js';
+    import { profile } from './js/data.js';
+    renderHeader("resume");
+    renderFooter();
+    document.querySelectorAll("[data-resume]").forEach(el => el.setAttribute(el.tagName === "IFRAME" ? "src" : "href", profile.resume));
+  </script>
 </head>
 <body>
-    <main>
-        <div id="resume-body">
-            <a class="resume-download" href="images/2025 Resume_William_Barr.pdf">download</a>
-            <img src="images/2025 2_William_Barr-1.png" alt="resume img">
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="eyebrow">Résumé</p>
+        <h1>Résumé</h1>
+        <p>A one-page summary of my experience, education and skills.</p>
+      </div>
+    </header>
+    <section class="section">
+      <div class="wrap">
+        <div class="resume-actions">
+          <a class="btn btn-primary" data-resume download>Download PDF</a>
+          <a class="btn btn-outline" data-resume target="_blank" rel="noopener">Open in a new tab</a>
         </div>
-    </main>
+        <iframe class="resume-frame" data-resume title="William Barr résumé"></iframe>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
