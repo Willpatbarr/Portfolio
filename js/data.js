@@ -28,40 +28,11 @@ export const experience = [
 // Case studies. `image: null` shows a plain title panel until a screenshot is added.
 export const featured = [
   {
-    id: "whatwasours",
-    title: "What Was Ours",
-    caption: "A multiplayer sci-fi shooter I'm building alone in Unreal Engine.",
-    image: null,
-    role: "Solo: design, code and art pipeline",
-    status: "In development",
-    stack: ["Unreal Engine", "C++", "Python", "Blender"],
-    goal:
-      "Build a multiplayer first-person shooter on my own, with a PvE campaign and 6v6 PvP, where a player's powers come from the alien plant (flora) their robot bonds with, and an art pipeline that lets one person make game-quality maps and characters.",
-    built: [
-      "Player robots (shells) assembled from swappable head, core, arm and leg parts on one shared skeleton.",
-      "Four playable floras, each with its own abilities and passive traits: VoltVine, VeilSpore, IronBark and DawnLotus.",
-      "Cascade, a 6v6 map in a ruined city above waterfalls, and FootRace, a race mode where teams clear enemy waves and race to a boss.",
-      "Swarm, Soldier and Tank enemies, plus bots that fill matches.",
-      "Signed and notarized Mac builds, and a pipeline that produces Windows builds on a separate PC.",
-    ],
-    decisions: [
-      {
-        title: "Maps are generated from data",
-        text: "A Python script generates Cascade's layout from a geometry spec, so changing the map means editing data and running the script again. A layout check added to that script caught 12 misplaced waterfalls.",
-      },
-      {
-        title: "The art pipeline is scripted end to end",
-        text: "Blender scripts build and export the map's art kit, and Unreal Python imports each mesh with three levels of detail and places it through instanced prop fields. Nothing is placed by hand.",
-      },
-      {
-        title: "Performance is measured, not guessed",
-        text: "A 12-player bot match on Cascade runs at about 60 fps at 1080p on a Mac mini, with the GPU at 11.4 ms a frame.",
-      },
-    ],
-    links: [{ label: "Early Godot prototype", url: "https://github.com/Willpatbarr/WWO_ProtoType" }],
-  },
-  {
     id: "laminar",
+    logos: [
+      { src: "images/logos/laminarview.png", alt: "LaminarView app icon" },
+      { src: "images/logos/laminarmap.png", alt: "LaminarMap app icon" },
+    ],
     title: "Laminar Suite",
     caption: "My own issue tracker, with a Go backend, a web app and a native Apple app, plus two Mac tools for reading code.",
     image: "images/projects/laminarflow-board.jpg",
@@ -101,7 +72,42 @@ export const featured = [
     ],
   },
   {
+    id: "whatwasours",
+    title: "What Was Ours",
+    caption: "A multiplayer sci-fi shooter I'm building alone in Unreal Engine.",
+    image: null,
+    role: "Solo: design, code and art pipeline",
+    status: "In development",
+    stack: ["Unreal Engine", "C++", "Python", "Blender"],
+    goal:
+      "Build a multiplayer first-person shooter on my own, with a PvE campaign and 6v6 PvP, where a player's powers come from the alien plant (flora) their robot bonds with, and an art pipeline that lets one person make game-quality maps and characters.",
+    built: [
+      "Player robots (shells) assembled from swappable head, core, arm and leg parts on one shared skeleton.",
+      "Four playable floras, each with its own abilities and passive traits: VoltVine, VeilSpore, IronBark and DawnLotus.",
+      "Cascade, a 6v6 map in a ruined city above waterfalls, and FootRace, a race mode where teams clear enemy waves and race to a boss.",
+      "Swarm, Soldier and Tank enemies, plus bots that fill matches.",
+      "Signed and notarized Mac builds, and a pipeline that produces Windows builds on a separate PC.",
+    ],
+    decisions: [
+      {
+        title: "Maps are generated from data",
+        text: "A Python script generates Cascade's layout from a geometry spec, so changing the map means editing data and running the script again. A layout check added to that script caught 12 misplaced waterfalls.",
+      },
+      {
+        title: "The art pipeline is scripted end to end",
+        text: "Blender scripts build and export the map's art kit, and Unreal Python imports each mesh with three levels of detail and places it through instanced prop fields. Nothing is placed by hand.",
+      },
+      {
+        title: "Performance is measured, not guessed",
+        text: "A 12-player bot match on Cascade runs at about 60 fps at 1080p on a Mac mini, with the GPU at 11.4 ms a frame.",
+      },
+    ],
+    links: [{ label: "Early Godot prototype", url: "https://github.com/Willpatbarr/WWO_ProtoType" }],
+  },
+  {
     id: "forge",
+    logos: [{ src: "images/logos/forge-icon.png", alt: "Forge flame logo" }],
+    banner: { bg: "#3D6FD4", icon: "images/logos/forge-icon.png", wordmark: "images/logos/forge-wordmark-white.png", alt: "Forge" },
     title: "Forge by AlpFit",
     caption: "A social workout app I started as my senior project and am taking to market through my company, AlpFit.",
     image: null,

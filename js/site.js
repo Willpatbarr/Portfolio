@@ -40,9 +40,21 @@ export function renderFooter() {
 }
 
 export function visual(p, { eager = false } = {}) {
-  return p.image
-    ? `<img src="${p.image}" alt="${esc(p.imageAlt || `Screenshot of ${p.title}`)}"${eager ? "" : ' loading="lazy"'}>`
-    : `<div class="placeholder" role="img" aria-label="${esc(p.title)}">${esc(p.title)}</div>`;
+  if (p.image) {
+    return `<img src="${p.image}" alt="${esc(p.imageAlt || `Screenshot of ${p.title}`)}"${eager ? "" : ' loading="lazy"'}>`;
+  }
+  if (p.banner) {
+    const b = p.banner;
+    return `<div class="placeholder brand-banner" style="background:${b.bg}" role="img" aria-label="${esc(b.alt || p.title)}">
+      ${b.icon ? `<img class="banner-icon" src="${b.icon}" alt="">` : ""}
+      ${b.wordmark ? `<img class="banner-wordmark" src="${b.wordmark}" alt="">` : ""}
+    </div>`;
+  }
+  return `<div class="placeholder" role="img" aria-label="${esc(p.title)}">${esc(p.title)}</div>`;
 }
+
+// Logos shown beside a project's title.
+export const logos = p =>
+  p.logos ? `<span class="logos">${p.logos.map(l => `<img src="${l.src}" alt="${esc(l.alt)}">`).join("")}</span>` : "";
 
 export const caseUrl = p => `project-detail.html?id=${encodeURIComponent(p.id)}`;

@@ -112,7 +112,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   background: var(--green); color: #f1f4f1;
   font-size: clamp(1.8rem, 5vw, 3rem); letter-spacing: -0.02em;
 }
-.work-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.work-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
 .work-head h3 { font-size: clamp(1.5rem, 3vw, 1.9rem); }
 .status { font-size: .8rem; color: var(--green); background: var(--green-soft); padding: 3px 12px; border-radius: 999px; white-space: nowrap; }
 .work-item .caption { font-size: 1.1rem; max-width: 40em; }
@@ -179,3 +179,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* Until a project has a screenshot, keep its title panel short */
 .work-visual:has(.placeholder) { aspect-ratio: 16 / 4; }
 @media (max-width: 640px) { .work-visual:has(.placeholder) { aspect-ratio: 16 / 6; } }
+
+/* Logos beside project titles */
+.titled { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.logos { display: inline-flex; gap: 8px; }
+.logos img { width: 1.6em; height: 1.6em; border-radius: 22%; object-fit: contain; }
+h1.titled .logos img { width: 1.2em; height: 1.2em; }
+
+/* Brand banner (logo + wordmark on the brand color) */
+.brand-banner { align-items: center; justify-content: center; gap: clamp(16px, 3vw, 28px); }
+.brand-banner .banner-icon { height: 58%; width: auto; }
+.brand-banner .banner-wordmark { height: 22%; width: auto; max-width: 55%; object-fit: contain; }
