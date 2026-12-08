@@ -29,11 +29,15 @@ export const experience = [
 export const featured = [
   {
     id: "laminar",
-    logos: [
-      { src: "images/logos/laminarflow.png", alt: "LaminarFlow app icon" },
-      { src: "images/logos/laminarview.png", alt: "LaminarView app icon" },
-      { src: "images/logos/laminarmap.png", alt: "LaminarMap app icon" },
-    ],
+    banner: {
+      bg: "#ffffff",
+      marks: [
+        { src: "images/logos/laminarmap-mark.png", alt: "LaminarMap" },
+        { src: "images/logos/laminarflow-mark.png", alt: "LaminarFlow" },
+        { src: "images/logos/laminarview-mark.png", alt: "LaminarView" },
+      ],
+      alt: "LaminarMap, LaminarFlow and LaminarView logos",
+    },
     title: "Laminar Suite",
     caption: "My own issue tracker, with a Go backend, a web app and a native Apple app, plus two Mac tools for reading code.",
     image: "images/projects/laminarflow-board.jpg",

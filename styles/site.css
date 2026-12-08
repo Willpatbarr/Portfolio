@@ -192,3 +192,9 @@ h1.titled .logos img { width: 1.2em; height: 1.2em; }
 .brand-banner .banner-wordmark { height: 22%; width: auto; max-width: 55%; object-fit: contain; }
 .logos picture { display: contents; }
 .logos .mark img, .logos img.mark { border-radius: 0; transform: scale(1.15); }
+
+/* White logo banner above a screenshot */
+.work-banner { aspect-ratio: 16 / 4; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 16px; }
+.brand-banner.marks { gap: clamp(8px, 4vw, 48px); padding: 6px; }
+.brand-banner .banner-mark { height: 112%; width: auto; max-width: 31%; min-width: 0; object-fit: contain; }
+.brand-banner { overflow: hidden; min-width: 0; }

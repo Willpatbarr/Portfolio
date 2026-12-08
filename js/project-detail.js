@@ -1,5 +1,5 @@
 import { featured } from './data.js';
-import { renderHeader, renderFooter, visual, caseUrl, esc, logos } from './site.js';
+import { renderHeader, renderFooter, visuals, caseUrl, esc, logos } from './site.js';
 
 renderHeader("work");
 renderFooter();
@@ -28,7 +28,7 @@ if (!p) {
         <h1 class="titled">${logos(p)}<span>${esc(p.title)}</span></h1>
         <p class="caption">${esc(p.caption)}</p>
       </header>
-      <div class="work-visual">${visual(p, { eager: true })}</div>
+      ${visuals(p, { eager: true })}
       <dl class="cs-facts">
         <div><dt>Role</dt><dd>${esc(p.role)}</dd></div>
         <div><dt>Status</dt><dd>${esc(p.status)}</dd></div>

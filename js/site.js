@@ -39,19 +39,28 @@ export function renderFooter() {
     </footer>`);
 }
 
+export function banner(p) {
+  const b = p.banner;
+  return `<div class="placeholder brand-banner${b.marks ? " marks" : ""}" style="background:${b.bg}" role="img" aria-label="${esc(b.alt || p.title)}">
+    ${b.icon ? `<img class="banner-icon" src="${b.icon}" alt="">` : ""}
+    ${b.wordmark ? `<img class="banner-wordmark" src="${b.wordmark}" alt="">` : ""}
+    ${(b.marks || []).map(m => `<img class="banner-mark" src="${m.src}" alt="">`).join("")}
+  </div>`;
+}
+
+// A project's main picture: screenshot, else its brand banner, else a plain title panel.
 export function visual(p, { eager = false } = {}) {
   if (p.image) {
     return `<img src="${p.image}" alt="${esc(p.imageAlt || `Screenshot of ${p.title}`)}"${eager ? "" : ' loading="lazy"'}>`;
   }
-  if (p.banner) {
-    const b = p.banner;
-    return `<div class="placeholder brand-banner" style="background:${b.bg}" role="img" aria-label="${esc(b.alt || p.title)}">
-      ${b.icon ? `<img class="banner-icon" src="${b.icon}" alt="">` : ""}
-      ${b.wordmark ? `<img class="banner-wordmark" src="${b.wordmark}" alt="">` : ""}
-    </div>`;
-  }
+  if (p.banner) return banner(p);
   return `<div class="placeholder" role="img" aria-label="${esc(p.title)}">${esc(p.title)}</div>`;
 }
+
+// Everything shown above a project's text: a brand banner above the screenshot when it has both.
+export const visuals = (p, opts) =>
+  (p.image && p.banner ? `<div class="work-banner">${banner(p)}</div>` : "") +
+  `<div class="work-visual">${visual(p, opts)}</div>`;
 
 // Logos shown beside a project's title.
 export const logos = p =>
