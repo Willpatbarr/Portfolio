@@ -190,3 +190,5 @@ h1.titled .logos img { width: 1.2em; height: 1.2em; }
 .brand-banner { align-items: center; justify-content: center; gap: clamp(16px, 3vw, 28px); }
 .brand-banner .banner-icon { height: 58%; width: auto; }
 .brand-banner .banner-wordmark { height: 22%; width: auto; max-width: 55%; object-fit: contain; }
+.logos picture { display: contents; }
+.logos .mark img, .logos img.mark { border-radius: 0; transform: scale(1.15); }

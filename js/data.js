@@ -30,7 +30,7 @@ export const featured = [
   {
     id: "laminar",
     logos: [
-      { src: "images/logos/laminarflow.png", alt: "LaminarFlow app icon" },
+      { src: "images/logos/laminarflow-mark-light.png", srcDark: "images/logos/laminarflow-mark.png", alt: "LaminarFlow logo", mark: true },
       { src: "images/logos/laminarview.png", alt: "LaminarView app icon" },
       { src: "images/logos/laminarmap.png", alt: "LaminarMap app icon" },
     ],

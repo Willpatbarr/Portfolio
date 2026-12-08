@@ -55,6 +55,10 @@ export function visual(p, { eager = false } = {}) {
 
 // Logos shown beside a project's title.
 export const logos = p =>
-  p.logos ? `<span class="logos">${p.logos.map(l => `<img src="${l.src}" alt="${esc(l.alt)}">`).join("")}</span>` : "";
+  p.logos
+    ? `<span class="logos">${p.logos.map(l => l.srcDark
+        ? `<picture${l.mark ? ' class="mark"' : ""}><source media="(prefers-color-scheme: dark)" srcset="${l.srcDark}"><img src="${l.src}" alt="${esc(l.alt)}"></picture>`
+        : `<img${l.mark ? ' class="mark"' : ""} src="${l.src}" alt="${esc(l.alt)}">`).join("")}</span>`
+    : "";
 
 export const caseUrl = p => `project-detail.html?id=${encodeURIComponent(p.id)}`;
