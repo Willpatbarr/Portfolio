@@ -1,51 +1,68 @@
-import { allProjects } from './data.js';
-import { renderHeader, renderFooter, projectVisual, tags, esc } from './site.js';
+import { featured } from './data.js';
+import { renderHeader, renderFooter, visual, caseUrl, esc } from './site.js';
 
-renderHeader("projects");
+renderHeader("work");
 renderFooter();
 
 const main = document.getElementById("main");
 const id = new URLSearchParams(location.search).get("id");
-const p = allProjects.find(x => x.id === id);
+const i = featured.findIndex(x => x.id === id);
+const p = featured[i];
 
 if (!p) {
   main.innerHTML = `
-    <header class="page-head"><div class="wrap">
-      <a class="back-link" href="projects.html">← All projects</a>
+    <div class="wrap cs-head">
+      <a class="back" href="index.html#work">← All work</a>
       <h1>Project not found</h1>
-      <p>That project doesn't exist or has moved.</p>
-    </div></header>`;
+      <p class="caption">That page doesn't exist or has moved.</p>
+    </div>`;
 } else {
   document.title = `${p.title} · William Barr`;
-  const paragraphs = p.details || [p.summary];
+  const next = featured[(i + 1) % featured.length];
   const links = p.links || [];
 
   main.innerHTML = `
-    <header class="page-head">
-      <div class="wrap">
-        <a class="back-link" href="projects.html">← All projects</a>
-        <p class="eyebrow">${esc(p.kind)}</p>
+    <div class="wrap">
+      <header class="cs-head">
+        <a class="back" href="index.html#work">← All work</a>
         <h1>${esc(p.title)}</h1>
-        <p>${esc(p.tagline)}</p>
-      </div>
-    </header>
-    <section class="section">
-      <div class="wrap detail">
-        <div>
-          <div class="detail-visual${p.image ? "" : " has-cover"}">${projectVisual(p, { eager: true })}</div>
-          <div class="detail-body">
-            ${p.details ? `<p><strong>${esc(p.summary)}</strong></p>` : ""}
-            ${paragraphs.map(t => `<p>${esc(t)}</p>`).join("")}
-            ${p.highlights ? `<h2>Highlights</h2><ul>${p.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
-          </div>
-        </div>
-        <aside class="detail-aside">
-          <section><h3>Type</h3><p>${esc(p.kind)}</p></section>
-          <section><h3>Built with</h3>${tags(p.stack)}</section>
-          ${links.length ? `<section><h3>Links</h3><ul class="links">${links
-            .map(l => `<li><a href="${l.url}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></li>`)
-            .join("")}</ul></section>` : ""}
-        </aside>
-      </div>
-    </section>`;
+        <p class="caption">${esc(p.caption)}</p>
+      </header>
+      <div class="work-visual">${visual(p, { eager: true })}</div>
+      <dl class="cs-facts">
+        <div><dt>Role</dt><dd>${esc(p.role)}</dd></div>
+        <div><dt>Status</dt><dd>${esc(p.status)}</dd></div>
+        <div><dt>Stack</dt><dd>${p.stack.map(esc).join(", ")}</dd></div>
+      </dl>
+
+      <section class="cs-section">
+        <h2>The goal</h2>
+        <p>${esc(p.goal)}</p>
+      </section>
+
+      <section class="cs-section">
+        <h2>What I built</h2>
+        <ul class="points">${p.built.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+      </section>
+
+      <section class="cs-section">
+        <h2>Engineering decisions</h2>
+        ${p.decisions.map(d => `
+          <div class="decision">
+            <h3>${esc(d.title)}</h3>
+            <p>${esc(d.text)}</p>
+          </div>`).join("")}
+      </section>
+
+      ${links.length ? `
+      <section class="cs-section">
+        <h2>Code</h2>
+        <div class="cs-links">${links.map(l => `<a class="pill" href="${l.url}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>
+      </section>` : ""}
+
+      <nav class="cs-next" aria-label="Next project">
+        <span>Next project</span>
+        <a href="${caseUrl(next)}">${esc(next.title)} →</a>
+      </nav>
+    </div>`;
 }

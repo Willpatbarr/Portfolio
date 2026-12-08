@@ -2,83 +2,99 @@
 
 export const profile = {
   name: "William Barr",
-  role: "Software Engineer",
   email: "williampcbarr@gmail.com",
   github: "https://github.com/Willpatbarr",
   linkedin: "https://www.linkedin.com/in/william-barr-61b1832a6",
   resume: "images/resume/william-barr-resume-2025.pdf",
 };
 
-// Professional experience, newest first.
 export const experience = [
   {
-    id: "member-tools",
     role: "Mobile Developer",
     product: "Member Tools for Android",
-    org: "Four-person Android team",
+    team: "Four-person Android team",
     period: "Current",
     summary:
-      "I ship features in Member Tools, the Android app used by members and leaders of The Church of Jesus Christ of Latter-day Saints to manage congregations, callings and records. It is a production app with a very large user base.",
+      "Member Tools is the Android app members and leaders of The Church of Jesus Christ of Latter-day Saints use to manage congregations, callings and records. I work on it as one of four Android developers.",
     points: [
       "Built two features from the ground up.",
-      "Rebuilt many existing features as part of a small team that owns the whole app.",
+      "Rebuilt many existing features.",
       "Fixed bugs across the codebase.",
     ],
     stack: ["Kotlin", "Android"],
   },
 ];
 
-// Big projects, shown large on the home page. `cover` is used until there is an image.
+// Case studies. `image: null` shows a plain title panel until a screenshot is added.
 export const featured = [
   {
     id: "whatwasours",
     title: "What Was Ours",
-    tagline: "A multiplayer sci-fi shooter in Unreal Engine",
-    kind: "Game · Personal",
+    caption: "A multiplayer sci-fi shooter I'm building alone in Unreal Engine.",
     image: null,
-    cover: { bg: "#1f2a24", fg: "#c9e3a6", mark: "WWO" },
-    summary:
-      "A first-person looter shooter with a PvE story campaign and 6v6 PvP. Players are combat robots called shells that bond with alien flora, and each flora gives them their abilities, traits and look.",
-    details: [
-      "What Was Ours began as a Godot prototype and moved to Unreal Engine, where it is now a full game project with its own maps, modes, enemies, weapons and art pipeline.",
-      "Players build their shell from swappable head, core, arm and leg parts on one shared skeleton, then bond with a flora. Four floras are playable: VoltVine (electric vines), VeilSpore (fog and poison), IronBark (the bastion) and DawnLotus (a healer whose healing fuels burst damage).",
-      "Cascade, the 6v6 map, is a ruined city above waterfalls. A Python script generates its layout from a geometry spec, and a Blender-built art kit dresses it. Meshes come in with three levels of detail and are placed through instanced prop fields, so a 12-player bot match holds about 60 fps on a Mac mini.",
-      "The game also has FootRace, a race-style mode where teams clear enemy waves and race to a boss, plus Swarm, Soldier and Tank enemies with bot AI. Mac builds are signed and notarized, and a separate pipeline produces Windows builds.",
-    ],
-    highlights: [
-      "Unreal Engine gameplay systems in C++",
-      "Procedural map layout from a geometry spec",
-      "Blender → Unreal art pipeline with LODs, written in Python",
-      "Signed and notarized Mac builds, plus a Windows build pipeline",
-    ],
+    role: "Solo: design, code and art pipeline",
+    status: "In development",
     stack: ["Unreal Engine", "C++", "Python", "Blender"],
-    links: [
-      { label: "Early Godot prototype", url: "https://github.com/Willpatbarr/WWO_ProtoType" },
+    goal:
+      "Build a multiplayer first-person shooter on my own, with a PvE campaign and 6v6 PvP, where a player's powers come from the alien plant (flora) their robot bonds with, and an art pipeline that lets one person make game-quality maps and characters.",
+    built: [
+      "Player robots (shells) assembled from swappable head, core, arm and leg parts on one shared skeleton.",
+      "Four playable floras, each with its own abilities and passive traits: VoltVine, VeilSpore, IronBark and DawnLotus.",
+      "Cascade, a 6v6 map in a ruined city above waterfalls, and FootRace, a race mode where teams clear enemy waves and race to a boss.",
+      "Swarm, Soldier and Tank enemies, plus bots that fill matches.",
+      "Signed and notarized Mac builds, and a pipeline that produces Windows builds on a separate PC.",
     ],
+    decisions: [
+      {
+        title: "Maps are generated from data",
+        text: "A Python script generates Cascade's layout from a geometry spec, so changing the map means editing data and running the script again. A layout check added to that script caught 12 misplaced waterfalls.",
+      },
+      {
+        title: "The art pipeline is scripted end to end",
+        text: "Blender scripts build and export the map's art kit, and Unreal Python imports each mesh with three levels of detail and places it through instanced prop fields. Nothing is placed by hand.",
+      },
+      {
+        title: "Performance is measured, not guessed",
+        text: "A 12-player bot match on Cascade runs at about 60 fps at 1080p on a Mac mini, with the GPU at 11.4 ms a frame.",
+      },
+    ],
+    links: [{ label: "Early Godot prototype", url: "https://github.com/Willpatbarr/WWO_ProtoType" }],
   },
   {
     id: "laminar",
     title: "Laminar Suite",
-    tagline: "A project tracker and developer tools: LaminarFlow, LaminarView and LaminarMap",
-    kind: "Tools · Personal",
+    caption: "My own issue tracker, with a Go backend, a web app and a native Apple app, plus two Mac tools for reading code.",
     image: "images/projects/laminarflow-board.jpg",
-    imageAlt: "LaminarFlow's native Mac app showing a kanban board of tickets",
-    cover: { bg: "#13202e", fg: "#8fb8e6", mark: "LMR" },
-    summary:
-      "LaminarFlow is a Linear-style issue tracker with a Go backend, a web app and a native Apple app. LaminarView and LaminarMap are native Mac apps for reviewing code changes and mapping a codebase's architecture.",
-    details: [
-      "LaminarFlow is a full issue tracker: tickets, epics, sprints, milestones, documents, boards and saved views. The Go backend declares every endpoint in code and generates an OpenAPI spec from it. CI fails if the spec drifts, and the Solid + TypeScript web app builds a typed client from that spec, so calling an endpoint that doesn't exist is a compile error.",
-      "Changes reach every open client live over a WebSocket feed. The native SwiftUI app for iPhone, iPad and Mac works offline first: each account syncs into its own local SQLite database, so the board opens instantly with or without a network.",
-      "The server also speaks the Model Context Protocol, so AI coding agents can find, read, move and comment on tickets with scoped, revocable tokens. I use it to coordinate my own agent-driven work.",
-      "LaminarView is a native Mac diff viewer and git client with side-by-side diffs, staging and a symbol index built on tree-sitter for 16 languages (Go to Declaration, Find Usages, call hierarchies). LaminarMap reads a project's build files across Gradle, SwiftPM, Xcode, Cargo, npm, Go, Python, .NET, Maven and Unreal, and draws the module architecture with bad dependencies and cycles marked in red.",
-    ],
-    highlights: [
-      "Go API with a generated OpenAPI contract enforced in CI",
-      "Offline-first SwiftUI client with a SQLite sync engine",
-      "MCP server so AI agents can work tickets",
-      "Tree-sitter code index across 16 languages",
-    ],
+    imageAlt: "LaminarFlow's native Mac app showing a board of tickets in three columns",
+    role: "Solo: backend, web, Apple app and Mac tools",
+    status: "In daily use",
     stack: ["Go", "TypeScript", "SolidJS", "Swift", "SwiftUI", "SQLite", "tree-sitter"],
+    goal:
+      "Have a Linear-style issue tracker I control end to end, that AI coding agents can work in as easily as people, plus Mac tools for reviewing changes and seeing a codebase's architecture.",
+    built: [
+      "LaminarFlow: tickets, epics, sprints, milestones, documents, boards and saved views, with every change pushed live to open clients over a WebSocket feed.",
+      "A Go API, a SolidJS + TypeScript web app, and a SwiftUI app for iPhone, iPad and Mac.",
+      "LaminarView: a native Mac diff viewer and git client with staging, commits and code navigation (Go to Declaration, Find Usages, call hierarchies).",
+      "LaminarMap: a Mac app that reads a project's build files and draws its module architecture, with wrong-way dependencies and cycles in red.",
+    ],
+    decisions: [
+      {
+        title: "The API contract is generated, never hand-written",
+        text: "Endpoints are declared in Go and the OpenAPI spec is generated from them. CI fails if the committed spec drifts, and the web app builds a typed client from it, so calling an endpoint that doesn't exist is a compile error instead of a 404.",
+      },
+      {
+        title: "The native app works offline first",
+        text: "Each account syncs into its own local SQLite database, so the board opens instantly after a relaunch, with or without a network, and a status badge shows what hasn't synced yet.",
+      },
+      {
+        title: "AI agents are first-class users",
+        text: "The server speaks the Model Context Protocol, so coding agents can find, read, move and comment on tickets with scoped, revocable tokens. I use it to coordinate my own agent-driven work.",
+      },
+      {
+        title: "Language support is data, not code",
+        text: "LaminarView indexes 16 languages, each added as a tree-sitter grammar plus two query files. LaminarMap reads Gradle, SwiftPM, Xcode, Cargo, npm, Go, Python, .NET, Maven and Unreal projects.",
+      },
+    ],
     links: [
       { label: "LaminarFlow backend", url: "https://github.com/Willpatbarr/LaminarFlow-Backend" },
       { label: "LaminarFlow frontend", url: "https://github.com/Willpatbarr/LaminarFlow-Frontend" },
@@ -87,135 +103,73 @@ export const featured = [
   {
     id: "forge",
     title: "Forge by AlpFit",
-    tagline: "A social workout app for lifters and their gyms",
-    kind: "Mobile · Senior project",
+    caption: "A social workout app I started as my senior project and am taking to market through my company, AlpFit.",
     image: null,
-    cover: { bg: "#3D6FD4", fg: "#ffffff", mark: "FORGE", icon: "images/projects/forge-icon.png" },
-    summary:
-      "Forge is a cross-platform workout app where lifters plan and log workouts, follow friends and join their gym's community. It started as my senior project and is now the first product of AlpFit, my own company.",
-    details: [
-      "Forge combines a workout planner, a training calendar and a social feed. Users build workouts in their library, schedule them on a calendar, log sessions and share progress with friends and their gym.",
-      "Gyms get their own accounts and community pages, which opens a paid side of the product for gyms and trainers.",
-      "The app is about 16,000 lines of Flutter on a Firebase backend. Integration tests run against local Firebase emulators and capture a screenshot of every tab. A redesign of the main screens is underway as Forge heads toward launch.",
-    ],
-    highlights: [
-      "Cross-platform Flutter app on Firebase",
-      "Social feed, gym communities and a workout calendar",
-      "Integration tests against local Firebase emulators",
-      "Product, requirements and UI design owned end to end",
-    ],
+    role: "Founder and sole developer",
+    status: "Preparing for launch",
     stack: ["Flutter", "Dart", "Firebase"],
-    links: [
-      { label: "Source on GitHub", url: "https://github.com/Willpatbarr/ForgeByAlpfit" },
+    goal:
+      "Bring workout planning, logging and a lifter's gym community into one app, with a paid side for gyms and trainers.",
+    built: [
+      "A workout library, a training calendar and session logging.",
+      "A social feed of friends' and gyms' posts.",
+      "Gym accounts with their own community pages.",
+      "About 16,000 lines of Flutter on a Firebase backend, running on iOS and Android.",
     ],
+    decisions: [
+      {
+        title: "Tests run against local Firebase emulators",
+        text: "Integration tests point the app at local Firebase emulators and capture a screenshot of every tab, so the whole app can be checked without touching real data.",
+      },
+      {
+        title: "Product and design are mine too",
+        text: "I wrote the requirements spec and drew the mockups, and I'm now rebuilding the main screens to match the new design before launch.",
+      },
+    ],
+    links: [{ label: "Source on GitHub", url: "https://github.com/Willpatbarr/ForgeByAlpfit" }],
   },
   {
     id: "deskdashboard",
     title: "DeskDashboard",
-    tagline: "A widget dashboard for a Raspberry Pi desk display",
-    kind: "Hardware + Swift · Personal",
+    caption: "A Swift dashboard for a Raspberry Pi screen on my desk: weather, room temperature, what's playing and more.",
     image: null,
-    cover: { bg: "#2b2f3a", fg: "#f2c879", mark: "DESK" },
-    summary:
-      "A Swift dashboard that runs on a Raspberry Pi screen on my desk, showing the weather, the room temperature, what's playing on my HomePod and more, with swappable themes and layouts.",
-    details: [
-      "DeskDashboard is a small Swift framework for building widgets. Each widget is a three-layer pipeline: a service that supplies the data, a model that turns raw values into display text, and a widget that renders it. Each layer can be swapped and tested on its own.",
-      "Some data is pulled, like the outdoor weather from Open-Meteo. Some is pushed to the dashboard's HTTP ingest endpoints by small producer scripts, like HomePod now-playing info read over the network with pyatv, and indoor temperature.",
-      "Themes and layouts are separate from widgets, so the same widgets can be arranged and styled differently, and the whole thing deploys to a Raspberry Pi in kiosk mode.",
-    ],
-    highlights: [
-      "Layered widget architecture (service → model → widget)",
-      "Push and pull data sources over HTTP",
-      "Runs in kiosk mode on a Raspberry Pi",
-    ],
+    role: "Solo",
+    status: "Running on my desk",
     stack: ["Swift", "Python", "Raspberry Pi"],
-    links: [
-      { label: "Source on GitHub", url: "https://github.com/Willpatbarr/DeskDashboard" },
+    goal:
+      "Show live information from around my home on a small always-on screen, and make adding a new widget quick and safe.",
+    built: [
+      "A small Swift framework for widgets, with swappable themes and layouts.",
+      "Widgets for outdoor weather (Open-Meteo), indoor temperature and HomePod now-playing.",
+      "HTTP ingest endpoints that outside scripts push data to.",
+      "A kiosk-mode deployment to a Raspberry Pi.",
     ],
+    decisions: [
+      {
+        title: "Every widget is a three-layer pipeline",
+        text: "A service supplies raw data, a model turns it into display text, and the widget renders it. Each layer can be swapped or tested on its own, and a checklist makes adding a widget repeatable.",
+      },
+      {
+        title: "Hardware-specific code stays outside the app",
+        text: "Small producer scripts read things like the HomePod (over the network with pyatv) and push the data in, so the Swift app stays plain Foundation code that runs anywhere.",
+      },
+    ],
+    links: [{ label: "Source on GitHub", url: "https://github.com/Willpatbarr/DeskDashboard" }],
   },
 ];
 
-// Earlier and school projects, shown as a compact grid.
+// Earlier and school projects, listed briefly.
 export const earlier = [
-  {
-    id: "camera-coach",
-    title: "Camera Coach",
-    tagline: "Interactive iOS app that teaches the Nikon Z8",
-    kind: "iOS · Internship",
-    image: "images/projects/camera-coach.png",
-    summary:
-      "An iOS app that teaches the Nikon Z8 through interactive tutorials and guided simulations. During my internship at Visual Learning Systems I built the Visual Learning Engine that powers it, so the same interactive lessons can be reused in other apps.",
-    stack: ["Swift", "SwiftUI"],
-  },
-  {
-    id: "budgetmaster",
-    title: "Budget Master",
-    tagline: "A simple budgeting app built on SwiftData",
-    kind: "iOS · Personal",
-    image: "images/projects/budgetmaster.png",
-    summary:
-      "A budgeting tool for adding, categorizing and tracking expenses, built to explore Apple's SwiftData persistence framework.",
-    stack: ["Swift", "SwiftUI", "SwiftData"],
-    links: [{ label: "Source on GitHub", url: "https://github.com/Willpatbarr/BudgetMaster" }],
-  },
-  {
-    id: "marketbase",
-    title: "Market Base",
-    tagline: "A prototype marketplace on Firebase",
-    kind: "iOS · Personal",
-    image: "images/projects/marketbase.png",
-    summary:
-      "A buying-and-selling marketplace prototype with separate customer and vendor accounts, built with SwiftUI and Google Firebase.",
-    stack: ["Swift", "SwiftUI", "Firebase"],
-    links: [{ label: "Source on GitHub", url: "https://github.com/Willpatbarr/MarketBase" }],
-  },
-  {
-    id: "frogge",
-    title: "Frogge",
-    tagline: "Workout tracking with HealthKit and a frog that levels up",
-    kind: "iOS · Team",
-    image: "images/projects/frogge.jpeg",
-    summary:
-      "An iOS app that reads workouts from Apple Watch through HealthKit and levels up a frog for each workout type.",
-    stack: ["Swift", "SwiftUI", "HealthKit"],
-  },
-  {
-    id: "pie-agenda",
-    title: "Pie Agenda",
-    tagline: "A day planner shaped like a clock",
-    kind: "Mobile · Team",
-    image: "images/projects/pie-agenda.webp",
-    summary:
-      "A Flutter app for iOS and Android, built with a student team, that lays out your day as a pie chart marked like a clock.",
-    stack: ["Dart", "Flutter"],
-  },
-  {
-    id: "lunar-lander",
-    title: "Lunar Module Lander",
-    tagline: "A physics simulator for landing on the moon",
-    kind: "Desktop · School",
-    image: "images/projects/lunar-lander.png",
-    summary:
-      "A physics-based desktop game where you control a lunar module's descent, modeling velocity, gravity and thrust in real time.",
-    stack: ["C++", "OpenGL"],
-  },
-  {
-    id: "chess",
-    title: "Chess",
-    tagline: "Desktop chess built with a team",
-    kind: "Desktop · School",
-    image: "images/projects/chess.png",
-    summary: "A desktop chess game in C++ and OpenGL, built with a team for school.",
-    stack: ["C++", "OpenGL"],
-  },
+  { title: "Camera Coach", text: "iOS app that teaches the Nikon Z8. I built the reusable learning engine behind it during my internship at Visual Learning Systems.", stack: "Swift · SwiftUI" },
+  { title: "Budget Master", text: "Budgeting app built to learn SwiftData.", stack: "Swift · SwiftData", url: "https://github.com/Willpatbarr/BudgetMaster" },
+  { title: "Market Base", text: "Marketplace prototype with customer and vendor accounts.", stack: "SwiftUI · Firebase", url: "https://github.com/Willpatbarr/MarketBase" },
+  { title: "Frogge", text: "Team iOS app that levels up a frog from your Apple Watch workouts.", stack: "SwiftUI · HealthKit" },
+  { title: "Pie Agenda", text: "Team Flutter app that lays out your day like a clock.", stack: "Flutter" },
+  { title: "Lunar Module Lander", text: "Physics simulation game for landing on the moon.", stack: "C++ · OpenGL", url: "https://github.com/Willpatbarr/Lab07" },
+  { title: "Chess", text: "Desktop chess built with a team for school.", stack: "C++ · OpenGL", url: "https://github.com/Willpatbarr/Chess-Lab-W03" },
 ];
 
-export const skills = [
-  { group: "Languages", items: ["Swift", "Kotlin", "C++", "Go", "TypeScript", "Dart", "Python", "C#", "SQL"] },
-  { group: "Mobile", items: ["Android", "SwiftUI", "Flutter", "HealthKit", "SwiftData"] },
-  { group: "Web & backend", items: ["Go", "SolidJS", "REST / OpenAPI", "WebSockets", "Firebase", "SQLite"] },
-  { group: "Games & 3D", items: ["Unreal Engine", "Godot", "Blender", "OpenGL"] },
-  { group: "Practices", items: ["Code review", "CI", "Automated testing", "Architecture docs", "AI-assisted development"] },
-];
-
-export const allProjects = [...featured, ...earlier];
+export const skills = {
+  primary: ["Kotlin", "Android", "Swift", "SwiftUI", "C++", "Unreal Engine", "Go", "TypeScript"],
+  secondary: ["Flutter", "Dart", "Firebase", "Python", "SQL", "SQLite", "SolidJS", "Blender", "Git", "CI"],
+};

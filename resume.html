@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Résumé · William Barr</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23336699'/><text x='32' y='42' font-family='monospace' font-size='26' font-weight='700' fill='white' text-anchor='middle'>WB</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='32' fill='%23334139'/><text x='32' y='41' font-family='sans-serif' font-size='24' fill='white' text-anchor='middle'>WB</text></svg>">
   <link rel="stylesheet" href="styles/site.css">
   <script type="module">
     import { renderHeader, renderFooter } from './js/site.js';
@@ -16,22 +16,17 @@
 </head>
 <body>
   <main id="main">
-    <header class="page-head">
-      <div class="wrap">
-        <p class="eyebrow">Résumé</p>
+    <div class="wrap">
+      <header class="cs-head">
         <h1>Résumé</h1>
-        <p>A one-page summary of my experience, education and skills.</p>
-      </div>
-    </header>
-    <section class="section">
-      <div class="wrap">
-        <div class="resume-actions">
-          <a class="btn btn-primary" data-resume download>Download PDF</a>
-          <a class="btn btn-outline" data-resume target="_blank" rel="noopener">Open in a new tab</a>
+        <div class="intro-links">
+          <a class="pill solid" data-resume download>Download PDF</a>
+          <a class="pill" data-resume target="_blank" rel="noopener">Open in a new tab</a>
         </div>
-        <iframe class="resume-frame" data-resume title="William Barr résumé"></iframe>
-      </div>
-    </section>
+      </header>
+      <iframe class="resume-frame" data-resume title="William Barr résumé"></iframe>
+      <div style="height:80px"></div>
+    </div>
   </main>
 </body>
 </html>

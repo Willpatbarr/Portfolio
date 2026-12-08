@@ -1,10 +1,8 @@
-// Shared header, footer and rendering helpers.
+// Shared header, footer and helpers.
 import { profile } from './data.js';
 
-const esc = (s = "") =>
+export const esc = (s = "") =>
   String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-export { esc };
 
 export function renderHeader(active = "") {
   const link = (href, label, key) =>
@@ -13,43 +11,26 @@ export function renderHeader(active = "") {
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="index.html"><span class="brand-mark">WB</span><span class="brand-name">${esc(profile.name)}</span></a>
-        <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-          <span></span><span></span>
-        </button>
-        <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a class="brand" href="index.html">${esc(profile.name)}</a>
+        <nav aria-label="Main" class="site-nav">
           <ul>
+            ${link("index.html#work", "Work", "work")}
             ${link("index.html#experience", "Experience", "experience")}
-            ${link("projects.html", "Projects", "projects")}
             ${link("index.html#about", "About", "about")}
             ${link("resume.html", "Résumé", "resume")}
-            <li><a class="nav-cta" href="index.html#contact">Contact</a></li>
+            ${link("index.html#contact", "Contact", "contact")}
           </ul>
         </nav>
       </div>
     </header>`);
-
-  const toggle = document.querySelector(".nav-toggle");
-  const nav = document.getElementById("site-nav");
-  toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  });
-  nav.addEventListener("click", e => {
-    if (e.target.closest("a")) {
-      nav.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
-    }
-  });
 }
 
 export function renderFooter() {
   document.body.insertAdjacentHTML("beforeend", `
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <p>© ${new Date().getFullYear()} ${esc(profile.name)}</p>
-        <ul class="footer-links">
+        <span>© ${new Date().getFullYear()} ${esc(profile.name)}</span>
+        <ul>
           <li><a href="mailto:${profile.email}">Email</a></li>
           <li><a href="${profile.github}" target="_blank" rel="noopener">GitHub</a></li>
           <li><a href="${profile.linkedin}" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -58,34 +39,10 @@ export function renderFooter() {
     </footer>`);
 }
 
-// A project's picture: the real image if there is one, otherwise a styled cover.
-export function projectVisual(p, { eager = false } = {}) {
-  if (p.image) {
-    return `<img src="${p.image}" alt="${esc(p.imageAlt || `Screenshot of ${p.title}`)}" ${eager ? "" : 'loading="lazy"'} />`;
-  }
-  const c = p.cover || { bg: "#334139", fg: "#fcfcee", mark: p.title };
-  return `
-    <div class="cover" style="--cover-bg:${c.bg};--cover-fg:${c.fg}" role="img" aria-label="${esc(p.title)}">
-      ${c.icon ? `<img class="cover-icon" src="${c.icon}" alt="" />` : ""}
-      <span class="cover-mark">${esc(c.mark)}</span>
-      <span class="cover-sub">${esc(p.tagline)}</span>
-    </div>`;
+export function visual(p, { eager = false } = {}) {
+  return p.image
+    ? `<img src="${p.image}" alt="${esc(p.imageAlt || `Screenshot of ${p.title}`)}"${eager ? "" : ' loading="lazy"'}>`
+    : `<div class="placeholder" role="img" aria-label="${esc(p.title)}">${esc(p.title)}</div>`;
 }
 
-export const tags = items =>
-  `<ul class="tags">${items.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
-
-export const projectUrl = p => `project-detail.html?id=${encodeURIComponent(p.id)}`;
-
-export function card(p) {
-  return `
-  <a class="card" href="${projectUrl(p)}">
-    <div class="card-visual">${projectVisual(p)}</div>
-    <div class="card-body">
-      <p class="card-kind">${esc(p.kind)}</p>
-      <h3>${esc(p.title)}</h3>
-      <p>${esc(p.tagline)}</p>
-      ${tags(p.stack.slice(0, 3))}
-    </div>
-  </a>`;
-}
+export const caseUrl = p => `project-detail.html?id=${encodeURIComponent(p.id)}`;

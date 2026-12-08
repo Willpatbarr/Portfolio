@@ -4,118 +4,79 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>William Barr · Software Engineer</title>
-  <meta name="description" content="William Barr is a software engineer building Android, iOS, web, desktop and game software. Mobile Developer on Member Tools for Android.">
+  <meta name="description" content="William Barr, software engineer. Mobile Developer on Member Tools for Android; builder of an Unreal Engine shooter, an issue tracker with native clients, and a workout app.">
   <meta property="og:title" content="William Barr · Software Engineer">
-  <meta property="og:description" content="Android, iOS, web, desktop tools and an Unreal Engine game.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23336699'/><text x='32' y='42' font-family='monospace' font-size='26' font-weight='700' fill='white' text-anchor='middle'>WB</text></svg>">
+  <meta property="og:description" content="Mobile Developer on Member Tools for Android. Graduating BYU-Idaho, December 2026.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='32' fill='%23334139'/><text x='32' y='41' font-family='sans-serif' font-size='24' fill='white' text-anchor='middle'>WB</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="styles/site.css">
   <script type="module" src="js/home.js"></script>
 </head>
 <body>
   <main id="main">
-    <section class="hero">
+    <section class="intro">
       <div class="wrap">
-        <p class="eyebrow">Software Engineer</p>
-        <h1>William Barr builds <span class="accent">software that ships.</span></h1>
-        <p class="hero-lede">
-          I'm a mobile developer on the Member Tools Android app, and I build my own products
-          across iOS, the web, the Mac and Unreal Engine. I like owning a feature from the first
-          design to the last bug.
+        <h1>William Barr</h1>
+        <p class="lede">Software engineer. Mobile Developer on <em>Member Tools for Android</em>.</p>
+        <p class="sub">
+          I build Android features at work, and on my own time I build an Unreal Engine shooter, an issue
+          tracker with native Apple clients, and a workout app I'm launching. I graduate from BYU-Idaho with
+          a B.S. in Software Engineering in December 2026.
         </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#work">See my work</a>
-          <a class="btn btn-ghost" href="#contact">Get in touch</a>
-        </div>
-        <ul class="hero-meta">
-          <li>Mobile Developer · Member Tools for Android</li>
-          <li>B.S. Software Engineering · BYU-Idaho · Dec 2026</li>
-          <li>Open to full-time roles</li>
-        </ul>
+        <div class="intro-links" id="intro-links"></div>
       </div>
     </section>
 
     <section id="experience" class="section">
       <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Experience</p>
-          <h2>Shipping to real users</h2>
-        </div>
+        <p class="label">Experience</p>
         <div id="experience-list"></div>
       </div>
     </section>
 
-    <section id="work" class="section work-section">
+    <section id="work" class="section">
       <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Selected work</p>
-          <h2>Things I've built</h2>
-          <p>Large projects I designed and built myself, from game engines to developer tools to a product I'm taking to market.</p>
-        </div>
-        <div id="featured-list" class="featured-list"></div>
+        <p class="label">Selected work</p>
+        <div class="work" id="work-list"></div>
       </div>
     </section>
 
     <section id="earlier" class="section">
       <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">More projects</p>
-          <h2>Earlier apps and school work</h2>
-        </div>
-        <div id="earlier-grid" class="grid"></div>
-        <div class="section-foot">
-          <a class="btn btn-outline" href="projects.html">Browse all projects →</a>
-        </div>
+        <p class="label">Earlier projects</p>
+        <ul class="list" id="earlier-list"></ul>
       </div>
     </section>
 
-    <section id="skills" class="section work-section">
+    <section id="skills" class="section">
       <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Toolbox</p>
-          <h2>What I work with</h2>
-        </div>
-        <div id="skills-grid" class="skills"></div>
+        <p class="label">Skills</p>
+        <dl class="skills" id="skills-list"></dl>
       </div>
     </section>
 
-    <section id="about" class="section">
-      <div class="wrap about">
-        <div class="about-text">
-          <p class="eyebrow">About</p>
-          <h2 class="section-title">Hi, I'm Will.</h2>
-          <p>
-            I'm finishing a B.S. in Software Engineering at BYU-Idaho, with an emphasis in software
-            design, and I graduate in December 2026. Alongside school I work as a mobile developer on
-            a four-person Android team building Member Tools.
-          </p>
-          <p>
-            Outside work I build things I want to exist: a multiplayer shooter in Unreal, my own issue
-            tracker with native clients, Mac tools for reading code, a dashboard for my desk, and Forge,
-            a workout app I'm turning into a business through my company, AlpFit.
-          </p>
-          <p>
-            I care about clean architecture, tests that catch real problems, and docs that make code
-            easy to pick up. I also make heavy use of AI coding agents and build my own tools to run them.
-          </p>
-        </div>
-        <ul class="facts">
-          <li><span class="k">Role</span><span class="v">Mobile Developer, Member Tools</span></li>
-          <li><span class="k">Education</span><span class="v">B.S. Software Engineering, BYU-Idaho</span></li>
-          <li><span class="k">Graduating</span><span class="v">December 2026</span></li>
-          <li><span class="k">Focus</span><span class="v">Mobile, tools, games</span></li>
-          <li><span class="k">Looking for</span><span class="v">Full-time software engineering</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="contact" class="section" style="padding-top:0">
+    <section id="about" class="section about">
       <div class="wrap">
-        <div class="contact">
-          <p class="eyebrow">Contact</p>
-          <h2>Let's talk.</h2>
-          <p>I'm looking for full-time software engineering roles. The fastest way to reach me is email.</p>
-          <div class="hero-actions" id="contact-actions"></div>
-        </div>
+        <p class="label">About</p>
+        <p>
+          I like owning a feature from the first design to the last bug, and I like tools that make that
+          faster. Most of my side projects started because I wanted something to exist: a tracker my AI
+          coding agents could work in, a map of a codebase I could actually read, a dashboard for my desk.
+        </p>
+        <p>
+          I care about clear architecture, tests that catch real problems, and documentation that lets
+          the next person pick the code up quickly. Forge is my first product, through my company AlpFit.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="wrap">
+        <p class="label">Contact</p>
+        <h2>Let's talk.</h2>
+        <p>I'm looking for full-time software engineering roles starting in 2027. Email is the fastest way to reach me.</p>
+        <div class="intro-links" id="contact-links"></div>
       </div>
     </section>
   </main>

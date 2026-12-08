@@ -1,47 +1,56 @@
 import { profile, experience, featured, earlier, skills } from './data.js';
-import { renderHeader, renderFooter, projectVisual, tags, projectUrl, esc, card } from './site.js';
+import { renderHeader, renderFooter, visual, caseUrl, esc } from './site.js';
 
 renderHeader();
 renderFooter();
 
+const links = `
+  <a class="pill solid" href="mailto:${profile.email}">Email me</a>
+  <a class="pill" href="${profile.resume}" target="_blank" rel="noopener">Résumé (PDF)</a>
+  <a class="pill" href="${profile.github}" target="_blank" rel="noopener">GitHub</a>
+  <a class="pill" href="${profile.linkedin}" target="_blank" rel="noopener">LinkedIn</a>`;
+document.getElementById("intro-links").innerHTML = links;
+document.getElementById("contact-links").innerHTML = links;
+
 document.getElementById("experience-list").innerHTML = experience.map(e => `
-  <article class="experience-card">
-    <div class="exp-side">
-      <p class="exp-role">${esc(e.role)}</p>
-      <p class="exp-org">${esc(e.org)}</p>
-      <p class="exp-period">${esc(e.period)}</p>
-      <span class="exp-badge">Production Android</span>
+  <article class="job">
+    <div class="job-meta">
+      <div class="role">${esc(e.role)}</div>
+      <div>${esc(e.team)}</div>
+      <div>${esc(e.period)}</div>
     </div>
-    <div class="exp-body">
+    <div>
       <h3>${esc(e.product)}</h3>
       <p>${esc(e.summary)}</p>
       <ul>${e.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
-      ${tags(e.stack)}
+      <p class="stack">${e.stack.map(esc).join(" · ")}</p>
     </div>
   </article>`).join("");
 
-document.getElementById("featured-list").innerHTML = featured.map((p, i) => `
-  <a class="feature" href="${projectUrl(p)}">
-    <div class="feature-visual">${projectVisual(p, { eager: i === 0 })}</div>
-    <div class="feature-body">
-      <p class="eyebrow">${esc(p.kind)}</p>
+document.getElementById("work-list").innerHTML = featured.map((p, i) => `
+  <a class="work-item" href="${caseUrl(p)}">
+    <div class="work-visual">${visual(p, { eager: i === 0 })}</div>
+    <div class="work-head">
       <h3>${esc(p.title)}</h3>
-      <p class="feature-tagline">${esc(p.tagline)}</p>
-      <p class="summary">${esc(p.summary)}</p>
-      ${tags(p.stack)}
-      <span class="read-more">Read the case study →</span>
+      <span class="status">${esc(p.status)}</span>
     </div>
+    <p class="caption">${esc(p.caption)}</p>
+    <div class="facts">
+      <span><strong>Role</strong> ${esc(p.role)}</span>
+      <span><strong>Stack</strong> ${p.stack.slice(0, 4).map(esc).join(", ")}</span>
+    </div>
+    <span class="more">Read the case study →</span>
   </a>`).join("");
 
-document.getElementById("earlier-grid").innerHTML = earlier.map(card).join("");
+document.getElementById("earlier-list").innerHTML = earlier.map(p => `
+  <li>
+    <span class="t">${p.url ? `<a href="${p.url}" target="_blank" rel="noopener">${esc(p.title)} ↗</a>` : esc(p.title)}</span>
+    <span class="d">${esc(p.text)}</span>
+    <span class="s">${esc(p.stack)}</span>
+  </li>`).join("");
 
-document.getElementById("skills-grid").innerHTML = skills.map(s => `
-  <div class="skill-group">
-    <h3>${esc(s.group)}</h3>
-    ${tags(s.items)}
-  </div>`).join("");
-
-document.getElementById("contact-actions").innerHTML = `
-  <a class="btn btn-primary" href="mailto:${profile.email}">${esc(profile.email)}</a>
-  <a class="btn btn-ghost" href="${profile.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
-  <a class="btn btn-ghost" href="${profile.github}" target="_blank" rel="noopener">GitHub</a>`;
+document.getElementById("skills-list").innerHTML = `
+  <dt>Strongest in</dt>
+  <dd>${skills.primary.map(s => `<span class="chip primary">${esc(s)}</span>`).join("")}</dd>
+  <dt>Also used</dt>
+  <dd>${skills.secondary.map(s => `<span class="chip">${esc(s)}</span>`).join("")}</dd>`;
