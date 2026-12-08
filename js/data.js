@@ -41,7 +41,7 @@ export const featured = [
     title: "Laminar Suite",
     caption: "My own issue tracker, with a Go backend, a web app and a native Apple app, plus two Mac tools for reading code.",
     image: "images/projects/laminar-suite.jpg",
-    imageAlt: "Three app screens side by side: LaminarMap's dependency graph, LaminarFlow's ticket board and LaminarView's side-by-side diff",
+    imageAlt: "Three app screens side by side: LaminarMap's folder layers for a Swift module, LaminarFlow's ticket board and LaminarView's diff",
     role: "Solo: backend, web, Apple app and Mac tools",
     status: "In daily use",
     stack: ["Go", "TypeScript", "SolidJS", "Swift", "SwiftUI", "SQLite", "tree-sitter"],
