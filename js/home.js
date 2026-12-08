@@ -27,20 +27,26 @@ document.getElementById("experience-list").innerHTML = experience.map(e => `
     </div>
   </article>`).join("");
 
-document.getElementById("work-list").innerHTML = featured.map((p, i) => `
-  <a class="work-item" href="${caseUrl(p)}">
-    ${visuals(p, { eager: i === 0 })}
+document.getElementById("work-list").innerHTML = featured.map((p, i) => {
+  const head = `
     <div class="work-head">
       <h3 class="titled">${logos(p)}${titleContent(p)}</h3>
       <span class="status">${esc(p.status)}</span>
     </div>
-    <p class="caption">${esc(p.caption)}</p>
+    <p class="caption">${esc(p.caption)}</p>`;
+  const pics = visuals(p, { eager: i === 0 });
+  // A suite of apps reads title-first; single projects lead with their picture.
+  const suite = p.image && p.banner?.marks;
+  return `
+  <a class="work-item${suite ? " suite" : ""}" href="${caseUrl(p)}">
+    ${suite ? head + pics : pics + head}
     <div class="facts">
       <span><strong>Role</strong> ${esc(p.role)}</span>
       <span><strong>Stack</strong> ${p.stack.slice(0, 4).map(esc).join(", ")}</span>
     </div>
     <span class="more">Read the case study →</span>
-  </a>`).join("");
+  </a>`;
+}).join("");
 
 document.getElementById("earlier-list").innerHTML = earlier.map(p => `
   <li>

@@ -245,3 +245,5 @@ h1, h2, h3, .label, .brand, .job-meta .role, .facts span strong, .skills dt, .li
 .more { color: var(--green); text-decoration: underline; text-underline-offset: 5px; }
 .contact h2 { font-size: clamp(2.6rem, 7vw, 4rem); letter-spacing: -0.035em; }
 #contact .label, #contact h2 { color: #fff; }
+.work-item.suite .caption { margin-bottom: 8px; }
+.work-item.suite .app-columns { margin-bottom: 24px; }
