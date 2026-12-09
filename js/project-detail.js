@@ -45,6 +45,18 @@ if (!p) {
         <ul class="points">${p.built.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
       </section>
 
+      ${p.gallery ? `
+      <section class="cs-section">
+        <h2>In use</h2>
+        ${p.gallery.map(g => `
+          <figure class="gallery-item">
+            <div class="gallery-grid${g.light ? " light" : ""}" style="grid-template-columns:repeat(${g.columns || 1}, 1fr)">
+              ${g.images.map(im => `<img src="${im.src}" alt="${esc(im.alt)}" loading="lazy"${g.crop ? ` style="aspect-ratio:${g.crop}"` : ""}>`).join("")}
+            </div>
+            <figcaption>${esc(g.caption)}</figcaption>
+          </figure>`).join("")}
+      </section>` : ""}
+
       <section class="cs-section">
         <h2>Engineering decisions</h2>
         ${p.decisions.map(d => `

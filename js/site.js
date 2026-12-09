@@ -41,7 +41,7 @@ export function renderFooter() {
 
 export function banner(p) {
   const b = p.banner;
-  return `<div class="placeholder brand-banner${b.marks ? " marks" : ""}" style="background:${b.bg}" role="img" aria-label="${esc(b.alt || p.title)}">
+  return `<div class="placeholder brand-banner${b.marks ? " marks" : ""}${b.wordmarkSize === "wide" ? " wide" : ""}" style="background:${b.bg}" role="img" aria-label="${esc(b.alt || p.title)}">
     ${b.icon ? `<img class="banner-icon" src="${b.icon}" alt="">` : ""}
     ${b.wordmark ? `<img class="banner-wordmark" src="${b.wordmark}" alt="">` : ""}
     ${(b.marks || []).map(m => `<img class="banner-mark" src="${m.src}" alt="">`).join("")}
@@ -70,7 +70,7 @@ export const visuals = (p, opts) => {
       </div>`).join("")}</div>`;
   }
   return (p.image && p.banner ? `<div class="work-banner">${banner(p)}</div>` : "") +
-    `<div class="work-visual">${visual(p, opts)}</div>`;
+    `<div class="work-visual${p.imageFit === "natural" ? " natural" : ""}">${visual(p, opts)}</div>`;
 };
 
 // Logos shown beside a project's title.

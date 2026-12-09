@@ -80,8 +80,35 @@ export const featured = [
   {
     id: "whatwasours",
     title: "What Was Ours",
+    logos: [{ src: "images/logos/wwo-mark.png", srcDark: "images/logos/wwo-mark-onDark.png", alt: "What Was Ours logo", mark: true }],
+    wordmark: { src: "images/wordmarks/WhatWasOurs-wordmark.png", srcDark: "images/wordmarks/WhatWasOurs-wordmark-onDark.png" },
     caption: "A multiplayer sci-fi shooter I'm building alone in Unreal Engine.",
     image: null,
+    banner: { bg: "#22252C", wordmark: "images/wordmarks/WhatWasOurs-wordmark-white.png", wordmarkSize: "wide", alt: "What Was Ours title screen wordmark" },
+    gallery: [
+      {
+        caption: "Cascade, the 6v6 map: a ruined city above waterfalls, dressed with an art kit I built in Blender and import with scripts.",
+        columns: 2, crop: "16 / 9",
+        images: [
+          { src: "images/projects/wwo/cascade-2_balcony.jpg", alt: "Cascade balcony overlooking the ruins" },
+          { src: "images/projects/wwo/cascade-7_ring_sunrise.jpg", alt: "Cascade ring plaza at sunrise" },
+          { src: "images/projects/wwo/cascade-4_bridge_arch.jpg", alt: "Cascade stone bridge beside a waterfall" },
+          { src: "images/projects/wwo/cascade-8_top.jpg", alt: "Cascade seen from above" },
+        ],
+      },
+      {
+        caption: "FootRace, a race mode where teams clear rooms of enemies and race to a boss behind a sealed door.",
+        columns: 2, crop: "16 / 9",
+        images: [
+          { src: "images/projects/wwo/footrace-2_door1.jpg", alt: "FootRace room with a sealed door in a mossy wall" },
+          { src: "images/projects/wwo/footrace-3_boss.jpg", alt: "FootRace boss arena in a forest ravine" },
+        ],
+      },
+      {
+        caption: "The loadout screen: a shell built from swappable parts, here bonded with VeilSpore, whose graft grows over the robot.",
+        images: [{ src: "images/projects/wwo/loadout-veilspore.jpg", alt: "Loadout screen with a white robot shell covered in purple VeilSpore growths" }],
+      },
+    ],
     role: "Solo: design, code and art pipeline",
     status: "In development",
     stack: ["Unreal Engine", "C++", "Python", "Blender"],
@@ -143,8 +170,32 @@ export const featured = [
   {
     id: "deskdashboard",
     title: "DeskDashboard",
+    wordmark: { src: "images/wordmarks/DeskDashboard-wordmark.svg", srcDark: "images/wordmarks/DeskDashboard-wordmark-onDark.svg" },
     caption: "A Swift dashboard for a Raspberry Pi screen on my desk: weather, room temperature, what's playing and more.",
-    image: null,
+    image: "images/projects/deskdashboard/banner-image-theme.jpg",
+    imageAlt: "DeskDashboard with a misty tea-hills wallpaper: clock, now playing, indoor and outdoor temperature",
+    imageFit: "natural",
+    gallery: [
+      {
+        caption: "Running on the 11.26-inch, 1920×440 display that sits under my monitor.",
+        images: [{ src: "images/projects/deskdashboard/on-desk.jpg", alt: "The dashboard's wide display on a desk below a monitor, showing a clock widget" }],
+      },
+      {
+        caption: "The same widgets in four themes. Themes and layouts are separate from widgets, so any widget works in any of them.",
+        columns: 2, crop: "2172 / 509",
+        images: [
+          { src: "images/projects/deskdashboard/theme-blue.jpg", alt: "Blue theme" },
+          { src: "images/projects/deskdashboard/theme-gold.jpg", alt: "Gold theme" },
+          { src: "images/projects/deskdashboard/theme-purple.jpg", alt: "Purple theme" },
+          { src: "images/projects/deskdashboard/theme-teal.jpg", alt: "Teal theme" },
+        ],
+      },
+      {
+        caption: "The widget framework's class diagram: widgets, their models and services, and the dashboard that lays them out with a theme.",
+        light: true,
+        images: [{ src: "images/projects/deskdashboard/architecture.jpg", alt: "Class diagram of the DeskDashboard widget framework" }],
+      },
+    ],
     role: "Solo",
     status: "Running on my desk",
     stack: ["Swift", "Python", "Raspberry Pi"],
